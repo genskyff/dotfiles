@@ -1,4 +1,5 @@
 $scoop_main_list = @(
+    "1password-cli"
     "7zip"
     "bat"
     "bottom"
