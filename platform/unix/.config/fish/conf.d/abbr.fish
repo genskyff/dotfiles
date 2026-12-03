@@ -1,6 +1,7 @@
 status is-interactive; or return 0
 
 abbr -a cls clear
+abbr -a ef exec fish
 
 command -q batcat; and abbr -a bat batcat
 command -q btm; and abbr -a bt btm -b
