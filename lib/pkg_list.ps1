@@ -22,7 +22,6 @@ $scoop_main_list = @(
     "mise"
     "nmap"
     "nu"
-    "pandoc"
     "pwsh"
     "ripgrep"
     "starship"
