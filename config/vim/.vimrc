@@ -29,8 +29,7 @@ set tabstop=4
 
 augroup vimrc
     autocmd!
-    autocmd BufWritePre * keeppatterns :%s/\r$//e
-    autocmd BufWritePre * setlocal fileformat=unix
+    autocmd BufWritePre * if !&binary | keeppatterns :%s/\r$//e | setlocal fileformat=unix | endif
 augroup END
 
 set breakindent
