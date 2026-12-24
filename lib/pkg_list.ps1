@@ -41,7 +41,6 @@ $scoop_extras_list = @(
     "obsidian"
     "pot"
     "potplayer"
-    "qq-nt"
     "snipaste"
     "sublime-merge"
     "typora"
@@ -55,5 +54,5 @@ $scoop_lemon_list = @(
 ) | ForEach-Object { "lemon/$_" }
 
 if ($env:CI -eq "true") {
-    $scoop_main_list = @("main/mise")
+    $scoop_main_list = @("main/mise", "main/nu")
 }
