@@ -27,7 +27,6 @@ def need-update [file: path] {
     (ls $file | first | get modified) < ((date now) - 1day)
 }
 
-# collect keeps the old cache if the command fails
 let mise_config = $vendor_autoload_dir | path join mise.nu
 if (which mise | is-not-empty) {
     if (need-update $mise_config) {
