@@ -1,3 +1,2 @@
-[dotfile_groups.linux]
-root = "platform/linux"
-mode = "copy"
+[bootstrap]
+dotfile_groups = ["fish", "fresh", "herdr", "vim"]

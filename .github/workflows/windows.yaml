@@ -4,9 +4,8 @@ on:
   pull_request:
     paths:
       - .github/workflows/windows.yaml
+      - config/**
       - lib/*.ps1
-      - platform/common/**
-      - platform/windows/**
       - .miserc.toml
       - mise.toml
       - mise.windows.toml
@@ -16,9 +15,8 @@ on:
       - "**"
     paths:
       - .github/workflows/windows.yaml
+      - config/**
       - lib/*.ps1
-      - platform/common/**
-      - platform/windows/**
       - .miserc.toml
       - mise.toml
       - mise.windows.toml

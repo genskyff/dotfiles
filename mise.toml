@@ -1,15 +1,56 @@
 [settings]
-dotfiles.root = "."
+dotfiles.root = "config"
 
-[dotfile_groups.common]
-root = "platform/common"
+[vars]
+app_config = "~/.config"
+
+# Platform files replace this list; with no list at all, mise applies every group
+[bootstrap]
+dotfile_groups = []
+
+[dotfiles]
+"~/.cargo/config.toml" = { source = "config/cargo/config.toml", mode = "template" }
+"~/.config/starship.toml" = { source = "config/starship/starship.toml", mode = "template" }
+"~/.delta.gitconfig" = { source = "config/git/.delta.gitconfig", mode = "template" }
+"~/.gitconfig" = { source = "config/git/.gitconfig", mode = "template" }
+"~/.gitignore_global" = { source = "config/git/.gitignore_global", mode = "template" }
+"~/.ssh" = { permissions = "0700" }
+"~/.ssh/config" = { source = "config/ssh/config", mode = "template", create_if_missing = true, permissions = "0600" }
+
+[dotfile_groups.fish]
+target = "~/.config/fish"
 mode = "copy"
 
-[dotfile_groups.common.entries]
-"~/.cargo/config.toml" = { mode = "template" }
-"~/.config/starship.toml" = { mode = "template" }
-"~/.delta.gitconfig" = { mode = "template" }
-"~/.gitconfig" = { mode = "template" }
-"~/.gitignore_global" = { mode = "template" }
-"~/.ssh" = { permissions = "0700" }
-"~/.ssh/config" = { mode = "template", create_if_missing = true, permissions = "0600" }
+[dotfile_groups.fresh]
+target = "~/.config/fresh"
+mode = "copy"
+
+[dotfile_groups.herdr]
+target = "~/.config/herdr"
+mode = "copy"
+
+[dotfile_groups.kitty]
+target = "~/.config/kitty"
+mode = "copy"
+
+[dotfile_groups.nushell]
+target = "~/AppData/Roaming/nushell"
+mode = "copy"
+
+[dotfile_groups.powershell]
+target = "~/Documents/PowerShell"
+mode = "copy"
+
+[dotfile_groups.rex]
+target = "{{ vars.app_config }}/rex"
+mode = "copy"
+
+# Entry keys are not rendered, so the per-platform path goes in a variant
+[dotfile_groups.rex.entries."init.lua"]
+source = "init.lua"
+mode = "template"
+variants = [{ default = true, target = "{{ vars.app_config }}/rex/init.lua" }]
+
+[dotfile_groups.vim]
+target = "~"
+mode = "copy"

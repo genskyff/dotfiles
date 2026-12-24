@@ -1,3 +1,2 @@
-[dotfile_groups.macos]
-root = "platform/macos"
-mode = "copy"
+[bootstrap]
+dotfile_groups = ["fish", "herdr", "kitty", "rex", "vim"]

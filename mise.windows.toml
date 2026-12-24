@@ -1,11 +1,5 @@
-[dotfile_groups.windows]
-root = "platform/windows"
-mode = "copy"
+[vars]
+app_config = "~/AppData/Roaming"
 
-[dotfile_groups.rex]
-root = "platform/rex"
-target = "~/AppData/Roaming/rex"
-mode = "copy"
-
-[dotfile_groups.rex.entries]
-"~/AppData/Roaming/rex/init.lua" = { mode = "template" }
+[bootstrap]
+dotfile_groups = ["nushell", "powershell", "rex"]

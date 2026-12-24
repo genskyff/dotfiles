@@ -4,28 +4,22 @@ on:
   pull_request:
     paths:
       - .github/workflows/macos.yaml
+      - config/**
       - lib/*.sh
-      - platform/common/**
-      - platform/macos/**
-      - platform/unix/**
       - .miserc.toml
       - mise.macos.toml
       - mise.toml
-      - mise.unix.toml
       - setup.sh
   push:
     branches:
       - "**"
     paths:
       - .github/workflows/macos.yaml
+      - config/**
       - lib/*.sh
-      - platform/common/**
-      - platform/macos/**
-      - platform/unix/**
       - .miserc.toml
       - mise.macos.toml
       - mise.toml
-      - mise.unix.toml
       - setup.sh
   workflow_dispatch:
 
