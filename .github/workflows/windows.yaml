@@ -51,3 +51,18 @@ jobs:
 
       - name: Check dotfiles
         run: mise dot ls --missing
+
+      - name: Check nushell syntax
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          foreach ($file in Get-ChildItem config/nushell -Recurse -Filter *.nu) {
+              nu --no-config-file -c "nu-check --debug '$($file.FullName)'"
+          }
+
+      - name: Check PowerShell syntax
+        run: |
+          $errors = $null
+          foreach ($file in Get-ChildItem config/powershell -Recurse -Filter *.ps1) {
+              [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$null, [ref]$errors)
+              if ($errors) { throw "$file`n$($errors -join "`n")" }
+          }

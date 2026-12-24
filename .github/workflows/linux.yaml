@@ -68,5 +68,8 @@ jobs:
       - name: Check dotfiles
         run: mise dot ls --missing
 
+      - name: Check fish syntax
+        run: find config/fish -name '*.fish' -print0 | xargs -0 -n1 fish -n
+
       - name: Check default shell
         run: 'test "$(basename "$(getent passwd "$(id -un)" | cut -d: -f7)")" = fish'
