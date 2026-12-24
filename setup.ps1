@@ -4,15 +4,23 @@ $PSNativeCommandUseErrorActionPreference = $true
 . "$PSScriptRoot/lib/color.ps1"
 . "$PSScriptRoot/lib/pkg_list.ps1"
 
+function Invoke-Scoop {
+    scoop @args
+    if ($LASTEXITCODE -ne 0) {
+        error "'scoop $($args[0])' failed"
+        exit 1
+    }
+}
+
 function Add-ScoopBucket {
     param([string]$Name, [string]$Url = "")
 
     $existing = scoop bucket list | Select-Object -ExpandProperty Name
     if ($existing -notcontains $Name) {
         if ($Url) {
-            scoop bucket add $Name $Url
+            Invoke-Scoop bucket add $Name $Url
         } else {
-            scoop bucket add $Name
+            Invoke-Scoop bucket add $Name
         }
     }
 }
@@ -25,15 +33,15 @@ if (-Not (Get-Command scoop -ErrorAction SilentlyContinue)) {
 }
 
 info "Installing packages..."
-scoop install git
-scoop update
-scoop install $scoop_main_list
+Invoke-Scoop install git
+Invoke-Scoop update
+Invoke-Scoop install $scoop_main_list
 
 if ($env:CI -ne "true") {
     Add-ScoopBucket extras
     Add-ScoopBucket lemon $scoop_lemon_bucket
-    scoop install $scoop_extras_list
-    scoop install $scoop_lemon_list
+    Invoke-Scoop install $scoop_extras_list
+    Invoke-Scoop install $scoop_lemon_list
 }
 
 if (-Not (Test-Path Env:DF_CONFIG) -And -Not [Console]::IsInputRedirected) {
