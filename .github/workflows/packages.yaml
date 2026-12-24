@@ -1,0 +1,113 @@
+name: Packages
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/packages.yaml
+      - lib/pkg_list.*
+  push:
+    branches:
+      - "**"
+    paths:
+      - .github/workflows/packages.yaml
+      - lib/pkg_list.*
+  schedule:
+    - cron: "5 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  system:
+    name: ${{ matrix.container }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    container: ${{ matrix.container }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - container: debian:trixie
+            bootstrap: apt-get update && apt-get install -y git ca-certificates
+            check: apt-get install --simulate $debian_apt_list
+          - container: archlinux:latest
+            bootstrap: pacman -Syu --needed --noconfirm git
+            check: pacman -Sp $pacman_list
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Container bootstrap
+        run: ${{ matrix.bootstrap }}
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Check packages
+        run: |
+          unset CI
+          . lib/pkg_list.sh
+          ${{ matrix.check }}
+
+  brew-aur:
+    name: Homebrew / AUR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Check packages
+        run: |
+          unset CI
+          . lib/pkg_list.sh
+          failed=0
+
+          for name in $brew_list $debian_brew_list; do
+              curl -fsL --retry 3 -o /dev/null "https://formulae.brew.sh/api/formula/$name.json" ||
+                  curl -fsL --retry 3 -o /dev/null "https://formulae.brew.sh/api/cask/$name.json" ||
+                  { echo "::error::Homebrew: $name not found"; failed=1; }
+          done
+
+          for name in $aur_list; do
+              count=$(curl -fsSL --retry 3 "https://aur.archlinux.org/rpc/v5/info/$name" | jq .resultcount)
+              [[ "$count" == 1 ]] || { echo "::error::AUR: $name not found"; failed=1; }
+          done
+
+          exit $failed
+
+  scoop:
+    name: Scoop
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Check packages
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:CI = $null
+          . ./lib/pkg_list.ps1
+
+          $buckets = Join-Path $env:RUNNER_TEMP buckets
+          git clone -q --depth 1 https://github.com/ScoopInstaller/Main "$buckets/main"
+          git clone -q --depth 1 https://github.com/ScoopInstaller/Extras "$buckets/extras"
+          git clone -q --depth 1 $scoop_lemon_bucket "$buckets/lemon"
+
+          $missing = @($scoop_main_list + $scoop_extras_list + $scoop_lemon_list | Where-Object {
+              $bucket, $name = $_ -split "/"
+              -not (Test-Path "$buckets/$bucket/bucket/$name.json")
+          })
+          $missing | ForEach-Object { "::error::Scoop: $_ not found" }
+          exit $missing.Count
