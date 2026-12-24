@@ -1,3 +1,6 @@
 [dotfile_groups.windows]
 root = "platform/windows"
 mode = "copy"
+
+[dotfiles]
+"~/AppData/Roaming/rex/init.lua" = { source = "platform/common/.config/rex/init.lua", mode = "template" }
