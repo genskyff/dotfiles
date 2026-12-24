@@ -27,10 +27,11 @@ def need-update [file: path] {
     (ls $file | first | get modified) < ((date now) - 1day)
 }
 
+# collect keeps the old cache if the command fails
 let mise_config = $vendor_autoload_dir | path join mise.nu
 if (which mise | is-not-empty) {
     if (need-update $mise_config) {
-        mise activate nu | save -f $mise_config
+        mise activate nu | collect | save -f $mise_config
     }
 } else {
     rm -f $mise_config
@@ -39,7 +40,7 @@ if (which mise | is-not-empty) {
 let starship_config = $vendor_autoload_dir | path join starship.nu
 if (which starship | is-not-empty) {
     if (need-update $starship_config) {
-        starship init nu | save -f $starship_config
+        starship init nu | collect | save -f $starship_config
     }
     $env.STARSHIP_LOG = "error"
 } else {
@@ -49,7 +50,7 @@ if (which starship | is-not-empty) {
 let zoxide_config = $vendor_autoload_dir | path join zoxide.nu
 if (which zoxide | is-not-empty) {
     if (need-update $zoxide_config) {
-        zoxide init nushell | save -f $zoxide_config
+        zoxide init nushell | collect | save -f $zoxide_config
     }
 } else {
     rm -f $zoxide_config
