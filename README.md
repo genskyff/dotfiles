@@ -2,10 +2,11 @@
 
 ## Usage
 
-1. Clone this repository.
+1. Clone this repository. On a fresh Windows, install [Scoop](https://scoop.sh) and run `scoop install git` first.
 
    ```shell
-   git clone https://github.com/genskyff/dotfiles.git && cd dotfiles
+   git clone https://github.com/genskyff/dotfiles.git
+   cd dotfiles
    ```
 
 2. Run the `setup` script to install necessary packages and configure settings.
@@ -21,6 +22,8 @@
      ```shell
      ./setup.sh
      ```
+
+Local Git settings go in `mise.local.toml`, as `git_extra` and `gitignore_extra` under `[vars]`.
 
 ## Non-interactive
 
