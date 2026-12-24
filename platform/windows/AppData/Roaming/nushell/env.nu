@@ -30,8 +30,7 @@ def need-update [file: path] {
 let mise_config = $vendor_autoload_dir | path join mise.nu
 if (which mise | is-not-empty) {
     if (need-update $mise_config) {
-        # Nushell 0.118 deprecated --no-infer: https://github.com/jdx/mise/issues/17257
-        mise activate nu | str replace ' --no-infer' '' | save -f $mise_config
+        mise activate nu | save -f $mise_config
     }
 } else {
     rm -f $mise_config
