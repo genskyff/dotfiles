@@ -20,6 +20,7 @@ $scoop_main_list = @(
     "lsd"
     "mingw-winlibs"
     "mise"
+    "mold"
     "nmap"
     "nu"
     "pwsh"
