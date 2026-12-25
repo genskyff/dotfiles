@@ -2,7 +2,6 @@
 
 # macOS
 brew_list="
-1password-cli
 bat
 bottom
 difftastic
