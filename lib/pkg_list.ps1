@@ -37,14 +37,12 @@ $scoop_extras_list = @(
     "lazygit"
     "listary"
     "localsend"
-    "obs-studio"
     "obsidian"
     "pot"
     "potplayer"
     "snipaste"
     "sublime-merge"
     "typora"
-    "wechat"
 ) | ForEach-Object { "extras/$_" }
 
 $scoop_lemon_bucket = "https://github.com/hoilc/scoop-lemon"
