@@ -49,7 +49,6 @@ $scoop_extras_list = @(
 $scoop_lemon_bucket = "https://github.com/hoilc/scoop-lemon"
 $scoop_lemon_list = @(
     "clippi"
-    "piclist"
 ) | ForEach-Object { "lemon/$_" }
 
 if ($env:CI -eq "true") {
