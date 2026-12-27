@@ -19,6 +19,7 @@ lazydocker
 lazygit
 lsd
 mise
+mold
 ripgrep
 starship
 tlrc
