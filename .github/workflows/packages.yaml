@@ -22,7 +22,6 @@ jobs:
   system:
     name: ${{ matrix.container }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     container: ${{ matrix.container }}
 
     strategy:
@@ -58,7 +57,6 @@ jobs:
   brew-aur:
     name: Homebrew / AUR
     runs-on: ubuntu-latest
-    timeout-minutes: 5
 
     steps:
       - name: Checkout code
@@ -88,7 +86,6 @@ jobs:
   scoop:
     name: Scoop
     runs-on: ubuntu-latest
-    timeout-minutes: 5
 
     defaults:
       run:

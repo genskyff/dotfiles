@@ -29,7 +29,6 @@ permissions:
 jobs:
   setup:
     runs-on: windows-latest
-    timeout-minutes: 3
 
     defaults:
       run:

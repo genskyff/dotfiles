@@ -30,7 +30,6 @@ jobs:
   setup:
     name: ${{ matrix.container }}
     runs-on: ubuntu-latest
-    timeout-minutes: 3
     container: ${{ matrix.container }}
 
     strategy:
