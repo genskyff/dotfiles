@@ -1,2 +1,7 @@
 [bootstrap]
-dotfile_groups = ["fish", "herdr", "kitty", "rex", "vim"]
+dotfile_groups = ["fish", "herdr", "kitty", "rex", "rime", "vim"]
+
+[dotfile_groups.rime]
+target = "~/Library/Rime"
+mode = "copy"
+exclude = [".gitignore", "weasel.custom.yaml"]

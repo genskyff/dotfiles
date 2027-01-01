@@ -2,4 +2,9 @@
 app_config = "~/AppData/Roaming"
 
 [bootstrap]
-dotfile_groups = ["nushell", "powershell", "rex"]
+dotfile_groups = ["nushell", "powershell", "rex", "rime"]
+
+[dotfile_groups.rime]
+target = "{{ vars.app_config }}/Rime"
+mode = "copy"
+exclude = [".gitignore", "squirrel.custom.yaml"]
