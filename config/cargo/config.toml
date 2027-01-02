@@ -4,8 +4,8 @@ global-min-publish-age = "1 days"
 {%- if os() == "windows" %}
 
 [target.x86_64-pc-windows-msvc]
-linker = "scoop/apps/mold/current/bin/mold-link.exe"
 rustflags = ["-Ctarget-feature=+crt-static"]
+linker = "mold-link"
 {%- elif os() == "macos" %}
 
 [target.aarch64-apple-darwin]
